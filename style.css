@@ -1,0 +1,107 @@
+/* Overlay tutoriel */
+.overlay {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.95);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+    font-family: monospace;
+    font-size: 16px;
+    z-index: 200; /* au-dessus du calendrier */
+  }
+  
+  .overlay button {
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    border: 2px solid #ff9500;
+    background: #222;
+    color: #fff;
+    transition: 0.2s;
+  }
+  
+  .overlay button:hover {
+    background: #ff9500;
+    color: #222;
+  }
+  
+  /* Calendrier pixel rétro - garde le style */
+  body {
+    background: #1a1a1a;
+    color: #fff;
+    font-family: monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    padding-top: 20px;
+    margin: 0;
+  }
+  
+  #month-year { font-weight: bold; font-size: 28px; margin-bottom: 10px; }
+  .nav { display: flex; gap: 15px; margin-bottom: 15px; }
+  button.nav-btn { 
+    background: #222; color: #fff; border: 2px solid #555; 
+    padding: 5px 15px; cursor: pointer; font-weight: bold; font-size: 16px; 
+    transition: all 0.2s; 
+  }
+  button.nav-btn:hover { background: #555; transform: scale(1.1); }
+  
+  #calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 60px);
+    grid-auto-rows: 60px;
+    gap: 5px;
+  }
+  
+  .day {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #333;
+    border: 2px solid #222;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.1s;
+    position: relative;
+  }
+  
+  .day:hover { transform: scale(1.05); background: #555; }
+  .today { background: #ff2d55; border-color: #ff9500; color: #fff; }
+  .weekday { background: #444; font-weight: bold; }
+  
+  .click-anim { animation: clickPulse 0.3s ease; }
+  @keyframes clickPulse { 0%{transform:scale(1);}50%{transform:scale(1.3);}100%{transform:scale(1);} }
+  
+  #event-popup {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #222;
+    padding: 25px;
+    border: 3px solid #ff9500;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+  }
+  
+  #event-popup.hidden { display: none; }
+  #event-popup input { padding: 5px; font-size: 14px; }
+  #event-popup button { padding: 5px 10px; cursor: pointer; }
+  
+  .event-item { display: flex; justify-content: space-between; align-items: center; }
+  .event-item button { background: #ff2d55; border: none; color: #fff; padding: 0 5px; cursor: pointer; font-size: 12px; }
+  .event-item button:hover { background: #ff9500; }

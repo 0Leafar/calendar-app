@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Calendrier Pixel V1</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Tutoriel overlay -->
+  <div id="tutorial" class="overlay">
+    <h2>Bienvenue dans ton Pixel Calendar !</h2>
+    <p>- Clique sur un jour pour voir/ajouter des événements.</p>
+    <p>- Chaque événement peut avoir une heure (HH:MM).</p>
+    <p>- Supprime un événement avec le bouton ❌.</p>
+    <p>- Le bouton "Test Notif" déclenche une notification Windows immédiate.</p>
+    <p>- Les notifications automatiques apparaissent 1 jour avant l'événement.</p>
+    <button id="close-tutorial">J’ai compris !</button>
+  </div>
+
+  <div id="month-year"></div>
+
+  <div class="nav">
+    <button id="prevMonth" class="nav-btn">←</button>
+    <button id="nextMonth" class="nav-btn">→</button>
+    <button id="testNotifBtn" class="nav-btn">Test Notif</button>
+  </div>
+
+  <div id="calendar"></div>
+
+  <div id="event-popup" class="hidden">
+    <h3>Événements</h3>
+    <ul id="event-list"></ul>
+    <input type="text" id="event-input" placeholder="Nouvel événement">
+    <input type="time" id="event-time">
+    <button id="add-event-btn">Ajouter</button>
+    <button id="close-popup">Fermer</button>
+  </div>
+
+<script src="calendar.js"></script>
+</body>
+</html>

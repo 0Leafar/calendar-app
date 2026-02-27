@@ -1,0 +1,17 @@
+{
+    "name": "pixel-calendar",
+    "version": "1.0.0",
+    "main": "main.js",
+    "scripts": {
+      "start": "electron .",
+      "build": "electron-builder"
+    },
+    "build": {
+      "appId": "com.pixel.calendar",
+      "productName": "Pixel Calendar",
+      "win": {
+        "target": "nsis",
+        "icon": "icon.ico"
+      }
+    }
+  }
